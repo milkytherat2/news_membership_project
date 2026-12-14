@@ -14,13 +14,15 @@ class PostWorkflowTest extends TestCase
 
     public function test_guests_cannot_manage_posts_and_login_is_not_a_redirect_loop(): void
     {
-        $this->get(route('login'))->assertOk()->assertSee('Sign in to your account');
+        $this->get(route('login'))->assertOk()->assertSee('Masuk ke akun Anda')
+            ->assertSee('bacaan tersimpan')->assertSee('artikel Eksklusif INS')->assertDontSee('TEST');
         $this->get(route('admin.index'))->assertRedirect(route('login'));
         $this->get(route('admin.posts.create'))->assertRedirect(route('login'));
         $this->post(route('admin.posts.store'), [])->assertRedirect(route('login'));
         $this->put('/admin/posts/1', [])->assertRedirect(route('login'));
         $this->delete('/admin/posts/1')->assertRedirect(route('login'));
-        $this->get('/register')->assertOk()->assertSee('Daftar akun pembaca');
+        $this->get('/register')->assertOk()->assertSee('Daftar akun pembaca')
+            ->assertSee('Pendaftaran tidak mengaktifkan akses artikel Eksklusif.')->assertDontSee('TEST');
     }
 
     public function test_nonadmin_cannot_log_in_to_admin_or_access_any_crud_route(): void
@@ -51,7 +53,7 @@ class PostWorkflowTest extends TestCase
             ->assertRedirect(route('admin.index'));
         $this->assertAuthenticatedAs($admin);
 
-        $this->get(route('admin.index'))->assertOk()->assertSee('Create Post');
+        $this->get(route('admin.index'))->assertOk()->assertSee('Tulis Artikel');
         $this->get(route('admin.posts.create'))->assertOk()->assertSee('Permalink');
         $this->post(route('admin.posts.store'), ['title' => 'First Article', 'slug' => 'first-article', 'body' => 'Article text', 'published' => '1'])
             ->assertRedirect(route('admin.index'));

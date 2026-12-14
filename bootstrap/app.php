@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureReaderIsActive;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,10 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias([
-            'active.membership' => \App\Http\Middleware\EnsureActiveMembership::class,
-        ]);
-        $middleware->validateCsrfTokens(except: ['payment/webhook']);
+        $middleware->validateCsrfTokens(except: ['/membership/webhook']);
+        $middleware->web(append: [EnsureReaderIsActive::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -18,6 +18,17 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    'midtrans' => [
+        'server_key' => env('MIDTRANS_SANDBOX_SERVER_KEY'),
+    ],
+
+    'ins_social' => [
+        'facebook' => env('INS_FACEBOOK_URL'),
+        'x' => env('INS_X_URL'),
+        'instagram' => env('INS_INSTAGRAM_URL'),
+        'youtube' => env('INS_YOUTUBE_URL'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],
@@ -35,12 +46,4 @@ return [
         ],
     ],
 
-    'midtrans' => [
-        'client_key' => env('MIDTRANS_CLIENT_KEY'),
-        'server_key' => env('MIDTRANS_SERVER_KEY'),
-        'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
-        'sandbox_url' => env('MIDTRANS_SANDBOX_URL', 'https://api.sandbox.midtrans.com'),
-        'production_url' => env('MIDTRANS_PRODUCTION_URL', 'https://api.midtrans.com'),
-        'webhook_path' => '/payment/webhook',
-    ],
 ];
